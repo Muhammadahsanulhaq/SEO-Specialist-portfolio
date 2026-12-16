@@ -233,6 +233,25 @@
 
   footer{text-align:center;padding:32px 0;color:var(--muted);font-size:13px;}
   footer a{color:var(--blue);text-decoration:none;}
+/* VISUAL / UX REFRESH */
+:root{--bg:#080D16;--panel:#101827;--panel2:#151F30;--line:#25344A;--blue:#60A5FA;--green:#34D399;--muted:#A0AEC0}
+body{background:radial-gradient(ellipse at 12% 4%,rgba(37,99,235,.13),transparent 32rem),radial-gradient(ellipse at 88% 30%,rgba(14,165,233,.07),transparent 28rem),var(--bg)}
+header{background:rgba(8,13,22,.88);border-bottom-color:rgba(148,163,184,.16)}.nav-inner{padding-top:15px;padding-bottom:15px}.logo{letter-spacing:-.04em;font-size:20px}nav ul{gap:22px}nav a{font-weight:600;font-size:13px}
+section{scroll-margin-top:82px}.hero{padding-top:100px;padding-bottom:86px}.hero-grid{gap:64px}.eyebrow,.sec-eyebrow{letter-spacing:.12em;text-transform:uppercase}
+.hero h1{max-width:760px;letter-spacing:-.055em;line-height:1.02;font-size:clamp(38px,5.4vw,66px)}.hero-lead{font-size:16px;line-height:1.85;max-width:590px}
+.btn{border-radius:9px;padding:14px 22px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.btn:hover{transform:translateY(-2px)}.btn-primary{box-shadow:0 10px 28px rgba(59,130,246,.2)}.btn-outline{border-color:#34445C}
+.hero-graphic,.case,.svc-card,.result-card,.about-list-item,.tool-pill,.contact-band{border-color:rgba(148,163,184,.18);box-shadow:0 18px 50px rgba(0,0,0,.12)}
+.hero-graphic{position:relative;overflow:hidden;padding:28px;border-radius:18px;background:linear-gradient(145deg,rgba(21,31,48,.96),rgba(12,20,33,.96))}.hero-graphic:before{content:"";position:absolute;width:210px;height:210px;right:-90px;top:-100px;border-radius:50%;background:rgba(59,130,246,.16);filter:blur(10px)}
+.trust-strip{border-radius:14px;background:rgba(16,24,39,.6)}.trust-cell{border-color:rgba(148,163,184,.14)}.sec-head{max-width:720px;margin-bottom:38px}.sec-head h2{letter-spacing:-.045em;font-size:clamp(29px,3.6vw,42px)}.sec-head p{line-height:1.8}
+.about-list-item,.svc-card,.case,.result-card{border-radius:14px;transition:transform .22s ease,border-color .22s ease}.about-list-item:hover,.svc-card:hover,.case:hover,.result-card:hover{transform:translateY(-3px);border-color:rgba(96,165,250,.55)}
+.svc-card{padding:28px;background:linear-gradient(150deg,rgba(16,24,39,.98),rgba(13,20,33,.98))}.svc-icon{width:44px;height:44px;border-radius:12px}.case{padding:clamp(22px,3vw,34px);background:linear-gradient(145deg,rgba(16,24,39,.98),rgba(12,19,31,.98))}.flow-step{border-radius:11px}.result-card{background:linear-gradient(150deg,#111C2D,#0E1726)}
+.chip{border-radius:9px;background:rgba(16,24,39,.82)}.tool-pill{border-radius:11px;background:rgba(16,24,39,.84);padding:13px 17px}.faq-item{border-color:rgba(148,163,184,.18)}.faq-q{padding:23px 4px}.faq-a p{max-width:900px;line-height:1.85}
+.contact-band{border-radius:20px;padding:clamp(28px,5vw,58px);background:radial-gradient(circle at 50% 0%,rgba(37,99,235,.13),transparent 55%),var(--panel)}footer{border-top:1px solid rgba(148,163,184,.14);line-height:1.9}
+.experience-section{padding-top:70px;padding-bottom:70px}.experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.experience-card{position:relative;padding:26px 26px 24px 30px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(16,24,39,.98),rgba(12,19,31,.98))}
+.experience-card:before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:3px;border-radius:4px;background:var(--blue)}.experience-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:13px;color:var(--muted);font-size:12px;font-weight:700}.experience-meta span:first-child{color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.experience-card h3{font-size:20px;margin-bottom:5px}.experience-company{color:#D4DCE8;font-size:14px;font-weight:700;margin-bottom:12px}.experience-card p{color:var(--muted);font-size:13.5px;line-height:1.8}.experience-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.experience-tags span{font-size:11px;color:#C8D5E6;border:1px solid var(--line);background:rgba(96,165,250,.07);border-radius:20px;padding:5px 9px}
+@media(max-width:860px){.hero{padding-top:76px}.experience-grid{grid-template-columns:1fr}}@media(max-width:600px){.nav-inner{padding-left:20px;padding-right:20px}.hero{padding-top:58px;padding-bottom:58px}.hero-grid{gap:34px}.hero-trust{gap:18px}.trust-item{padding-right:15px;margin-right:0}.trust-strip{grid-template-columns:1fr 1fr}.trust-cell{padding:20px 12px}.case{padding:20px}.flow-row{grid-template-columns:1fr}.case-metrics{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -412,6 +431,12 @@
 </section>
 
 <!-- 4. SERVICES -->
+<section id="experience" class="container experience-section">
+<div class="sec-head"><p class="sec-eyebrow">Experience</p><h2>Where I've put SEO into practice.</h2><p>A concise view of my professional journey and the work I've handled across client websites.</p></div>
+<div class="experience-grid">
+<article class="experience-card"><div class="experience-meta"><span>SEO Specialist</span><span>26 October – 16 December 2026</span></div><h3>Maal Bardaar</h3><div class="experience-company">SEO Specialist · Pakistan-focused website growth</div><p>Worked on search visibility for logistics-related website pages, including container and terminal tracking. Focused on page structure, keyword targeting, existing URL performance, and careful optimization of pages already receiving search impressions.</p><div class="experience-tags"><span>On-Page SEO</span><span>Keyword Mapping</span><span>Search Console</span><span>Content Optimization</span></div></article>
+<article class="experience-card"><div class="experience-meta"><span>SEO Executive</span><span>January 2024 – January 2026</span></div><h3>Lime Software Logics</h3><div class="experience-company">Agency SEO · Multi-client execution</div><p>Managed on-page optimization across 47+ client websites and supported off-page campaigns for 40+ clients. Work included keyword research, competitor analysis, metadata, internal linking, citations, outreach, backlink execution, and performance reporting.</p><div class="experience-tags"><span>On-Page SEO</span><span>Off-Page SEO</span><span>Local SEO</span><span>Reporting</span></div></article>
+</div></section>
 <section id="services" class="container">
   <div class="sec-head">
     <p class="sec-eyebrow">What I do</p>
