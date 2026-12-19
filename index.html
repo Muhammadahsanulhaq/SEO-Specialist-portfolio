@@ -19,7 +19,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:Syne,"Instrument Sans",sans-serif;margin:0;letter-spacing:-.03em;line-height:1}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
@@ -38,13 +38,13 @@ a{color:inherit}
 #nav a:hover,#nav a.on{color:var(--ink)}
 .w{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
 section{position:relative;z-index:1}
-#hero{min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 9vh}
-#hero h1{font-size:clamp(2.8rem,9.5vw,8.2rem);font-weight:800;max-width:8.5ch;margin:16px 0 22px}
-.tag{font-size:clamp(1.1rem,2vw,1.5rem);max-width:30ch;margin:0 0 26px}
+#hero{min-height:82svh;display:flex;align-items:flex-end;padding:110px 0 6vh}
+#hero h1{font-size:clamp(2.2rem,5.6vw,4.6rem);font-weight:800;max-width:14ch;margin:14px 0 18px}
+.tag{font-size:clamp(1rem,1.5vw,1.2rem);max-width:34ch;margin:0 0 22px}
 .specs{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);backdrop-filter:blur(8px);font-size:.95rem;color:var(--mut)}
 .specs b{color:var(--ink);font-weight:500;margin-right:8px}
-.blk{padding:12vh 0}
-h2{font-size:clamp(2rem,5.4vw,4.2rem);font-weight:800;margin:12px 0 30px}
+.blk{padding:6vh 0}
+h2{font-size:clamp(1.7rem,3.8vw,2.8rem);font-weight:800;margin:10px 0 24px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .fb,.chip{font:500 .8rem "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .2s}
 .fb:hover,.chip:hover{color:var(--ink);border-color:var(--mut)}
@@ -55,13 +55,13 @@ h2{font-size:clamp(2rem,5.4vw,4.2rem);font-weight:800;margin:12px 0 30px}
 .card:hover{border-color:var(--mut)}
 .ch{display:flex;justify-content:space-between;gap:10px;margin-bottom:18px}
 .st{color:var(--green)}
-.card h3{font-size:1.7rem;font-weight:800;margin-bottom:6px}
+.card h3{font-size:1.4rem;font-weight:800;margin-bottom:6px}
 .sub{color:var(--mut);margin:0 0 18px}
 dl{margin:0;display:grid;grid-template-columns:84px 1fr;gap:10px 14px}
 dt{font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-top:4px}
 dd{margin:0}
 .kp{display:flex;flex-wrap:wrap;gap:6px 26px;margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
-.kp .n{display:block;font:800 1.9rem/1 Syne,sans-serif;color:var(--yellow)}
+.kp .n{display:block;font:800 1.6rem/1 Syne,sans-serif;color:var(--yellow)}
 .kp small{color:var(--mut)}
 details summary{cursor:pointer;list-style:none;margin-top:14px;font:500 .8rem "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
 details summary::-webkit-details-marker{display:none}
@@ -69,9 +69,11 @@ details summary::after{content:" +"}details[open] summary::after{content:" –"}
 details p{margin:10px 0 0;color:var(--mut)}
 .tags{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .tags li{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.84rem;color:var(--mut)}
-.job{display:grid;grid-template-columns:140px 1fr;gap:12px 30px;padding:30px 0;border-top:1px solid var(--line)}
-.job:last-child{border-bottom:1px solid var(--line)}
-.job h3{font-size:1.6rem;font-weight:800}
+.job{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:22px}
+.job .mono{margin-bottom:14px}
+#exp .w{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+#exp .lbl,#exp h2{grid-column:1/-1}
+.job h3{font-size:1.35rem;font-weight:800}
 .job .co{color:var(--mut);margin:4px 0 12px}
 .job p{margin:0;max-width:62ch}
 .job>div,.job>div>*{position:relative}
@@ -80,9 +82,9 @@ details p{margin:10px 0 0;color:var(--mut)}
 .loadout .tags{margin-top:12px}
 .loadout .tags li{transition:transform .2s,color .2s,border-color .2s}
 .loadout .tags li:hover{transform:translateY(-3px);color:var(--ink);border-color:var(--blue)}
-.act{min-height:92vh;display:flex;align-items:center}
+.act{min-height:46vh;display:flex;align-items:center}
 .act .t{max-width:500px;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:26px}
-.act h3{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin:12px 0}
+.act h3{font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:800;margin:12px 0}
 .act p{margin:0;color:var(--mut)}
 .cg{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
 .cg .lines{margin-top:22px;display:grid;gap:6px}
@@ -97,7 +99,7 @@ textarea{min-height:110px;resize:vertical}
 .send{justify-self:start;font:800 1rem Syne,sans-serif;background:var(--blue);color:var(--bg);border:0;border-radius:999px;padding:14px 30px;cursor:pointer;transition:transform .2s}
 .send:hover{transform:translateY(-3px)}
 .note{color:var(--mut);font-size:.92rem;margin:0}
-footer{position:relative;z-index:1;padding:30px 0 110px;color:var(--mut);font-size:.9rem}
+footer{position:relative;z-index:1;padding:30px 0 90px;color:var(--mut);font-size:.9rem}
 .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);backdrop-filter:blur(12px);max-width:calc(100% - 24px)}
 .dock button,.dock a{font:500 .76rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .dock button:hover,.dock a:hover{background:var(--line)}
@@ -109,7 +111,7 @@ footer{position:relative;z-index:1;padding:30px 0 110px;color:var(--mut);font-si
 #mis li.ok{color:var(--ink)}#mis li.ok::before{content:"◆";color:var(--green)}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:40;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:1000px){#nav{display:none}.files,.loadout{grid-template-columns:1fr}.cg{grid-template-columns:1fr}.job{grid-template-columns:1fr}.avail{margin-left:auto}}
+@media (max-width:1000px){#nav{display:none}.files,.loadout{grid-template-columns:1fr}.cg{grid-template-columns:1fr}#exp .w{grid-template-columns:1fr}.avail{margin-left:auto}}
 @media (max-width:560px){.avail{font-size:.8rem;padding:6px 12px}.dock button,.dock a{padding:9px 10px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.avail i{animation:none}*{transition:none!important}}
 </style>
@@ -130,7 +132,7 @@ footer{position:relative;z-index:1;padding:30px 0 110px;color:var(--mut);font-si
 <div class="specs"><b>Human specs</b>Karachi, remote across the US, UK and Gulf. 3 years, 50+ clients.</div>
 </div></section>
 
-<section id="work" class="blk" data-v=".5" data-o=".4"><div class="w">
+<section id="work" class="blk" data-v=".5" data-o=".75"><div class="w">
 <p class="lbl">01 · Results</p><h2>Case files.</h2>
 <div class="filters" id="filters"><button class="fb on" data-f="all" type="button">All<sup>4</sup></button><button class="fb" data-f="local" type="button">Local<sup>1</sup></button><button class="fb" data-f="shop" type="button">E-commerce<sup>3</sup></button><button class="fb" data-f="intl" type="button">International<sup>1</sup></button></div>
 <div class="files">
@@ -163,14 +165,14 @@ footer{position:relative;z-index:1;padding:30px 0 110px;color:var(--mut);font-si
 <ul class="tags"><li>Schema</li><li>Content</li><li>Reporting</li></ul></article>
 </div></div></section>
 
-<section id="exp" class="blk" data-v="1" data-o=".3"><div class="w">
+<section id="exp" class="blk" data-v="1" data-o=".7"><div class="w">
 <p class="lbl">02 · Experience</p><h2>Where it comes from.</h2>
 <div class="job"><div class="mono">01 / 03<br>Oct 2026 – now</div><div><h3>SEO Specialist</h3><p class="co">Maalbardaar · Remote</p><p>Owns SEO for a logistics platform across Pakistan, Qatar, Saudi Arabia and the UAE. Audits, keyword mapping, hreflang, tracking, content and AEO.</p><ul class="tags"><li>International SEO</li><li>Hreflang</li><li>GA4</li><li>Schema</li></ul></div></div>
 <div class="job"><div class="mono">02 / 03<br>Feb – Oct 2026</div><div><h3>SEO Manager</h3><p class="co">Finix Solution</p><p>Led SEO for e-commerce clients across the US and Pakistan: technical audits, content, local SEO and off-page campaigns. Rebuilt a Business Profile from near-zero and moved target keywords to page 1.</p><ul class="tags"><li>Local SEO</li><li>E-commerce</li><li>Merchant Center</li><li>Reporting</li></ul></div></div>
 <div class="job"><div class="mono">03 / 03<br>Jan 2024 – Jan 2026</div><div><h3>SEO Executive</h3><p class="co">Lime Software Logics</p><p>Led end-to-end SEO for 47+ clients with data-driven roadmaps. Keyword research, ranking analysis, metadata, link building for 40+ clients, local, AEO and GEO, and regular reporting.</p><ul class="tags"><li>On-page</li><li>Off-page</li><li>Local pack</li><li>AEO and GEO</li></ul></div></div>
 </div></section>
 
-<section id="stack" class="blk" data-v="1" data-o=".3"><div class="w">
+<section id="stack" class="blk" data-v="1" data-o=".7"><div class="w">
 <p class="lbl">03 · Stack</p><h2>The loadout.</h2>
 <div class="loadout">
 <div class="card"><h3>Technical</h3><ul class="tags"><li>Screaming Frog</li><li>Schema markup</li><li>Core Web Vitals</li><li>Hreflang</li><li>Canonicals</li><li>Sitemaps</li></ul></div>
@@ -271,7 +273,7 @@ footer{position:relative;z-index:1;padding:30px 0 110px;color:var(--mut);font-si
       }
       geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
       var asp=innerWidth/innerHeight,wide=asp>1.1,hw=4.66*asp;
-      pts.scale.setScalar(Math.min(1,hw*(wide?.55:.95)/3.8));
+      pts.scale.setScalar(Math.min(.8,hw*(wide?.55:.95)/3.8));
       pts.position.x=wide?hw*.42:0;pts.position.y=wide?0:1.2;
       pts.rotation.y=(reduce?0:t*.05)*(1-v2)+mx*.35-v2*.35;pts.rotation.x=my*.15;
       mat.opacity=curO*(wide?1:.6);
