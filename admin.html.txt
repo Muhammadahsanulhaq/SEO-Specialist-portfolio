@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEO admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041a22'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' fill='%2322d3ee' font-family='Arial'%3EMA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Roboto:wght@400;500&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#041a22;--card:#072631;--ink:#e9f6f4;--mut:#7fa3a8;--line:#15414f;--blue:#22d3ee;--yellow:#fbbf24;--red:#fb7185;--green:#5eead4;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Roboto,system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3{font-family:Outfit,sans-serif;margin:0;letter-spacing:-.02em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+header h1{font-size:2rem;font-weight:800}
+header p{color:var(--mut);margin:6px 0 0;max-width:70ch}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.card h2{font-size:1.25rem;font-weight:800;margin-bottom:4px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:.93rem}
+label{display:block;margin-bottom:14px}
+label>span{display:flex;justify-content:space-between;gap:10px;font:500 .78rem "Roboto Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+label>span em{font-style:normal;text-transform:none;letter-spacing:0}
+label>span b.ch{color:var(--yellow);font-weight:500}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+input:disabled,textarea:disabled{opacity:.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.btn{font:500 .95rem Roboto,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--mut)}
+.btn.p{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);margin:0 0 14px}
+.chk input{margin-top:5px;width:auto}
+.chk span{display:block;font:inherit;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+#status{white-space:pre-line;margin:14px 0 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);font-size:.95rem}
+#status.ok{border-color:var(--green);color:var(--green)}#status.err{border-color:var(--red);color:var(--red)}
+details{margin-top:12px;color:var(--mut)}details summary{cursor:pointer;color:var(--blue)}details ol{margin:10px 0 0;padding-left:20px}details li{margin-bottom:6px}
+.prev{position:sticky;top:16px}
+.serp{background:#fff;color:#202124;border-radius:12px;padding:16px 18px;font-family:Arial,Roboto,sans-serif;margin-bottom:6px}
+.serp .s{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:4px}
+.serp .f{width:26px;height:26px;border-radius:50%;background:#041a22;color:#22d3ee;display:grid;place-items:center;font:800 11px Arial}
+.serp b{font-weight:400;display:block;line-height:1.2}.serp cite{font-style:normal;color:#4d5156;font-size:12px}
+.serp h3{font:400 20px/1.3 Arial,sans-serif;color:#1a0dab;margin:0 0 3px;letter-spacing:0}
+.serp p{margin:0;font-size:14px;line-height:1.58;color:#4d5156}
+.soc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.soc img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:var(--card)}
+.soc div{padding:12px 14px}.soc small{color:var(--mut)}.soc strong{display:block;font-weight:500}.soc p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.ptitle{font:500 .78rem "Roboto Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(4,26,34,.96);border-top:1px solid var(--line);padding:12px 20px}
+.bar .w{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:0}
+.bar .grow{flex:1;min-width:200px}
+.bar input{max-width:340px}
+.tag{display:inline-block;font:500 .7rem "Roboto Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--yellow);border:1px solid var(--yellow);border-radius:999px;padding:1px 8px;margin-left:8px}
+@media (max-width:980px){.g{grid-template-columns:1fr}.prev{position:static}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>SEO admin</h1>
+<p>Edit the meta title, description, social preview, structured data and a few text lines of your portfolio, with a live preview of how Google and social apps will show them. Publish sends the change to your GitHub repo.</p></div></header>
+
+<main class="w g"><div>
+<div class="card" id="warn" hidden style="border-color:var(--yellow);color:var(--yellow)"></div>
+<section class="card" id="s1"><h2>1. Connect</h2>
+<p class="sub">Load the page from your GitHub repo, or from a file on your computer.</p>
+<div class="row"><label><span>Repository</span><input type="text" id="repo" value="muhammadahsanulhaq/SEO-Specialist-portfolio" autocomplete="off"></label>
+<label><span>Branch <em>(optional)</em></span><input type="text" id="branch" value="" placeholder="default branch" autocomplete="off"></label></div>
+<div class="row"><label><span>File to edit</span><input type="text" id="path" value="index.html" autocomplete="off"></label>
+<label><span>GitHub token <em>(needed to publish)</em></span><input type="password" id="token" autocomplete="off" placeholder="github_pat_..."></label></div>
+<label class="chk"><input type="checkbox" id="remember"><span>Remember my token on this device. Leave this off on shared computers.</span></label>
+<div class="btns"><button class="btn p" id="load" type="button">Load from GitHub</button><button class="btn" id="test" type="button">Test connection</button><label class="btn" style="margin:0;cursor:pointer">Load from a file<input type="file" id="file" accept=".html,text/html" hidden></label></div>
+<details><summary>How do I get a token?</summary><ol>
+<li>On GitHub, open Settings, then Developer settings, then Personal access tokens, then Fine-grained tokens.</li>
+<li>Generate a new token. Under Repository access, choose Only select repositories and pick your portfolio repo.</li>
+<li>Under Repository permissions, set <b>Contents</b> to <b>Read and write</b>. Nothing else is needed.</li>
+<li>Copy the token here. It is sent only to api.github.com from your browser, and it is not saved unless you tick the box above.</li></ol></details>
+<div id="status" role="status" aria-live="polite" hidden></div></section>
+
+<div id="editor" hidden>
+<section class="card"><h2>2. Page title and description</h2><p class="sub">What Google shows in search results. Aim for about 50–60 characters in the title and 120–160 in the description.</p><div id="g-page"></div></section>
+<section class="card"><h2>3. Social sharing</h2><p class="sub">The preview when your link is shared on LinkedIn, X, WhatsApp and similar apps.</p>
+<label class="chk"><input type="checkbox" id="same" checked><span>Use the page title and description for social sharing too</span></label><div id="g-social"></div></section>
+<section class="card"><h2>4. Structured data</h2><p class="sub">Schema markup that tells search engines who you are.</p><div id="g-schema"></div></section>
+<section class="card"><h2>5. Page text</h2><p class="sub">A few lines of visible text. Other copy can be edited in the file itself.</p><div id="g-text"></div></section>
+</div></div>
+
+<aside class="prev" id="prev" hidden>
+<div class="ptitle">Google preview</div>
+<div class="serp"><div class="s"><span class="f">MA</span><div><b id="pHost"></b><cite id="pUrl"></cite></div></div><h3 id="pTitle"></h3><p id="pDesc"></p></div>
+<div class="ptitle">Social preview</div>
+<div class="soc"><img id="pImg" alt=""><div><small id="pSite"></small><strong id="pOgT"></strong><p id="pOgD"></p></div></div>
+<p class="sub" style="margin-top:12px">Previews are close, not exact. Google decides the final title and snippet.</p>
+</aside></main>
+
+<div class="bar" id="bar" hidden><div class="w">
+<div class="grow"><span id="changes">No changes</span></div>
+<input type="text" id="msg" value="Update SEO fields from admin" aria-label="Commit message">
+<label class="chk" style="margin:0"><input type="checkbox" id="sitemap" checked><span>Update sitemap date</span></label>
+<button class="btn" id="dl" type="button" disabled>Download file</button>
+<button class="btn p" id="pub" type="button" disabled>Publish to GitHub</button>
+</div></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  var esc=function(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  var escT=function(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  var rx=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');};
+  function b64dec(b){var bin=atob(b.replace(/\s/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
+  function b64enc(s){var u=new TextEncoder().encode(s),bin='';for(var i=0;i<u.length;i++)bin+=String.fromCharCode(u[i]);return btoa(bin);}
+
+  var FIELDS=[
+    ['page','title','Page title (meta title)','text',60],['page','description','Meta description','area',160],['page','canonical','Canonical URL','text'],['page','robots','Robots','text'],['page','author','Author','text'],
+    ['social','ogTitle','Share title','text',60],['social','ogDescription','Share description','area',200],['social','ogImage','Share image URL','text'],['social','ogImageAlt','Share image alt text','text'],['social','twTitle','X (Twitter) title','text',60],['social','twDescription','X (Twitter) description','area',200],['social','twImage','X (Twitter) image URL','text'],
+    ['schema','ldName','Name','text'],['schema','ldJobTitle','Job title','text'],['schema','ldDescription','Short description','area'],['schema','ldEmail','Email','text'],['schema','ldCity','City','text'],['schema','ldCountry','Country code','text'],['schema','ldLinkedIn','LinkedIn URL','text'],['schema','ldWorksFor','Current employer','text'],['schema','ldKnows','Skills (comma separated)','text'],
+    ['text','tagline','Hero tagline','text'],['text','avail','Availability pill','text'],['text','openTo','About section: open-to line','text']
+  ];
+  var html='',base=null,cur={},sha='',inputs={},counters={};
+
+  function read(h){
+    var d=new DOMParser().parseFromString(h,'text/html');
+    var m=function(s){var e=d.querySelector(s);return e?(e.getAttribute('content')||''):'';};
+    var f={title:d.title||'',description:m('meta[name="description"]'),robots:m('meta[name="robots"]'),author:m('meta[name="author"]'),
+      canonical:(d.querySelector('link[rel="canonical"]')||{getAttribute:function(){return '';}}).getAttribute('href')||'',
+      ogTitle:m('meta[property="og:title"]'),ogDescription:m('meta[property="og:description"]'),ogImage:m('meta[property="og:image"]'),ogImageAlt:m('meta[property="og:image:alt"]'),
+      twTitle:m('meta[name="twitter:title"]'),twDescription:m('meta[name="twitter:description"]'),twImage:m('meta[name="twitter:image"]'),
+      ldName:'',ldJobTitle:'',ldDescription:'',ldEmail:'',ldCity:'',ldCountry:'',ldLinkedIn:'',ldWorksFor:'',ldKnows:'',tagline:'',avail:'',openTo:''};
+    try{var ld=JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent),p=(ld['@graph']||[]).filter(function(x){return x['@type']==='Person';})[0]||{};
+      f.ldName=p.name||'';f.ldJobTitle=p.jobTitle||'';f.ldDescription=p.description||'';f.ldEmail=p.email||'';f.ldCity=(p.address||{}).addressLocality||'';f.ldCountry=(p.address||{}).addressCountry||'';
+      f.ldLinkedIn=(p.sameAs||[])[0]||'';f.ldWorksFor=(p.worksFor||{}).name||'';f.ldKnows=(p.knowsAbout||[]).join(', ');}catch(e){}
+    var t=d.querySelector('.tag');f.tagline=t?t.textContent:'';
+    var a=d.querySelector('.avail');f.avail=a?a.textContent.trim():'';
+    [].slice.call(d.querySelectorAll('p.note')).forEach(function(p){if(p.textContent.indexOf('Open to')===0)f.openTo=p.textContent;});
+    return f;
+  }
+  function setMeta(h,attr,key,val){var re=new RegExp('(<meta\\s+'+attr+'="'+rx(key)+'"\\s+content=")[^"]*(")');
+    return re.test(h)?h.replace(re,function(m,a,b){return a+esc(val)+b;}):h.replace('</head>','<meta '+attr+'="'+key+'" content="'+esc(val)+'">\n</head>');}
+  function write(h,f){
+    h=h.replace(/<title>[\s\S]*?<\/title>/,function(){return '<title>'+escT(f.title)+'</title>';});
+    h=setMeta(h,'name','description',f.description);h=setMeta(h,'name','robots',f.robots);h=setMeta(h,'name','author',f.author);
+    h=h.replace(/(<link rel="canonical" href=")[^"]*(")/,function(m,a,b){return a+esc(f.canonical)+b;});
+    h=setMeta(h,'property','og:title',f.ogTitle);h=setMeta(h,'property','og:description',f.ogDescription);h=setMeta(h,'property','og:url',f.canonical);
+    h=setMeta(h,'property','og:image',f.ogImage);h=setMeta(h,'property','og:image:alt',f.ogImageAlt);
+    h=setMeta(h,'name','twitter:title',f.twTitle);h=setMeta(h,'name','twitter:description',f.twDescription);h=setMeta(h,'name','twitter:image',f.twImage);
+    h=h.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,function(m,a,body,c){
+      try{var ld=JSON.parse(body),g=ld['@graph']||[],p=g.filter(function(x){return x['@type']==='Person';})[0];
+        if(p){p.name=f.ldName;p.jobTitle=f.ldJobTitle;p.description=f.ldDescription;if(f.ldEmail)p.email=f.ldEmail;
+          p.address=Object.assign({'@type':'PostalAddress'},p.address||{},{addressLocality:f.ldCity,addressCountry:f.ldCountry});
+          p.sameAs=[f.ldLinkedIn].filter(Boolean);p.worksFor=Object.assign({'@type':'Organization'},p.worksFor||{},{name:f.ldWorksFor});
+          p.knowsAbout=f.ldKnows.split(',').map(function(x){return x.trim();}).filter(Boolean);
+          p.url=f.canonical;}
+        g.forEach(function(x){if(x['@type']==='WebSite')x.url=f.canonical;});
+        return a+JSON.stringify(ld).replace(/</g,'\\u003c')+c;}catch(e){return m;}});
+    h=h.replace(/(<p class="tag">)[\s\S]*?(<\/p>)/,function(m,a,b){return a+escT(f.tagline)+b;});
+    h=h.replace(/(<a class="avail" href="#contact"><i><\/i>)[\s\S]*?(<\/a>)/,function(m,a,b){return a+escT(f.avail)+b;});
+    h=h.replace(/(<p class="note">)Open to[^<]*(<\/p>)/,function(m,a,b){return a+escT(f.openTo)+b;});
+    return h;}
+
+  function status(msg,cls){var s=$('#status');s.hidden=!msg;s.textContent=msg||'';s.className=cls||'';}
+  function build(){
+    ['page','social','schema','text'].forEach(function(g){$('#g-'+g).innerHTML='';});
+    FIELDS.forEach(function(F){var g=F[0],k=F[1],area=F[3]==='area',max=F[4];
+      var lab=document.createElement('label'),sp=document.createElement('span');sp.innerHTML='<span style="display:contents">'+F[2]+'</span>';
+      var ch=document.createElement('b');ch.className='ch';sp.appendChild(ch);
+      var inp=document.createElement(area?'textarea':'input');if(!area)inp.type='text';inp.value=cur[k]||'';inp.id='f-'+k;
+      inp.addEventListener('input',function(){cur[k]=inp.value;render();});
+      lab.appendChild(sp);lab.appendChild(inp);$('#g-'+g).appendChild(lab);inputs[k]=inp;counters[k]=[ch,max];});
+    $('#editor').hidden=false;$('#prev').hidden=false;$('#bar').hidden=false;render();}
+  function loaded(h,s,name){html=h;sha=s||'';base=read(h);cur=Object.assign({},base);build();status('Loaded '+name+'. Edit the fields below.','ok');}
+  function changed(){return Object.keys(cur).filter(function(k){return cur[k]!==base[k];});}
+  function render(){
+    var same=$('#same').checked;
+    if(same){cur.ogTitle=cur.twTitle=cur.title;cur.ogDescription=cur.twDescription=cur.description;}
+    ['ogTitle','twTitle','ogDescription','twDescription'].forEach(function(k){inputs[k].disabled=same;inputs[k].value=cur[k]||'';});
+    Object.keys(counters).forEach(function(k){var c=counters[k][0],max=counters[k][1];if(!max){c.textContent='';return;}var n=(cur[k]||'').length;
+      c.textContent=n+' / '+max;c.style.color=n>max?'var(--red)':(n<max*.6?'var(--yellow)':'var(--green)');});
+    var T=cur.title||'',D=cur.description||'',host='',u=cur.canonical||'';
+    try{host=new URL(u).hostname;}catch(e){host=u;}
+    $('#pHost').textContent=host;$('#pUrl').textContent=u.replace(/^https?:\/\//,'').replace(/\/$/,'').split('/').join(' › ');
+    $('#pTitle').textContent=T.length>60?T.slice(0,58).trim()+'…':T;$('#pDesc').textContent=D.length>160?D.slice(0,158).trim()+'…':D;
+    $('#pImg').src=cur.ogImage||'';$('#pSite').textContent=host;$('#pOgT').textContent=cur.ogTitle||'';$('#pOgD').textContent=cur.ogDescription||'';
+    var n=changed().length;$('#changes').innerHTML=n?('<b>'+n+' unsaved change'+(n>1?'s':'')+'</b>'):'No changes';
+    $('#pub').disabled=!n;$('#dl').disabled=!html;}
+  $('#same').addEventListener('change',render);
+
+  function repo(){return $('#repo').value.trim();}
+  function api(path,method,body){
+    var tk=$('#token').value.trim(),url='https://api.github.com/repos/'+repo()+'/contents/'+encodeURI(path)+(method==='GET'&&$('#branch').value.trim()?'?ref='+encodeURIComponent($('#branch').value.trim()):'');
+    var hd={Accept:'application/vnd.github+json'};if(tk)hd.Authorization='Bearer '+tk;if(body){hd['Content-Type']='application/json';if(method==='PUT'&&$('#branch').value.trim())body.branch=$('#branch').value.trim();}
+    return fetch(url,{method:method,headers:hd,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){
+      if(!r.ok){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e;}return j;});});}
+  function netMsg(){return 'Can\u2019t reach GitHub from this page (Failed to fetch).\nMost common causes:\n1. The page is open inside a preview or viewer (such as Claude\u2019s file viewer) that blocks outside connections. Open it in Chrome, Edge or Firefox instead, ideally from your GitHub Pages address.\n2. No internet, or a VPN or firewall is blocking api.github.com.\n3. An ad blocker or privacy extension is blocking the request.\nPress Test connection for details. Load from a file and Download file still work without a connection.';}
+  function explain(e){if(!e.status)return netMsg();
+    if(e.status===401)return 'GitHub rejected the token. Check that it was copied in full and has not expired.';
+    if(e.status===403||e.status===404)return 'GitHub could not find the repo or file, or the token cannot access it. Check the repository name, branch and file path, and that the token has Contents: Read and write.';
+    if(e.status===409||e.status===422)return 'The file changed on GitHub since you loaded it. Click Load from GitHub and try again.';
+    return 'Something went wrong: '+e.message;}
+
+  $('#load').addEventListener('click',function(){status('Loading from GitHub…');var path=$('#path').value.trim();
+    api(path,'GET').then(function(j){loaded(b64dec(j.content),j.sha,path);}).catch(function(e){
+      if(e.status===401){status(explain(e),'err');return;}
+      var br=$('#branch').value.trim()||'HEAD';
+      return fetch('https://raw.githubusercontent.com/'+repo()+'/'+br+'/'+encodeURI(path)).then(function(r){if(!r.ok)throw e;return r.text();})
+        .then(function(t){loaded(t,'',path);status('Could not use the GitHub API, so I loaded a copy from raw.githubusercontent.com. You can edit it. Publish will try the API again, or use Download file and upload it to your repo yourself.','ok');})
+        .catch(function(){status(explain(e),'err');});});});
+  $('#test').addEventListener('click',function(){var lines=[],tk=$('#token').value.trim();
+    function add(t){lines.push(t);status(lines.join('\n'));}
+    status('Testing…');
+    fetch('https://api.github.com/zen').then(function(){add('Reached GitHub: yes');
+      var hd={Accept:'application/vnd.github+json'};if(tk)hd.Authorization='Bearer '+tk;
+      return fetch('https://api.github.com/repos/'+repo(),{headers:hd}).then(function(r){return r.json().then(function(j){
+        if(r.status===200){add('Repository found: '+j.full_name+' (default branch: '+j.default_branch+')');add(tk?('Token can publish: '+(j.permissions&&j.permissions.push?'yes':'not confirmed. Check the token has Contents: Read and write.')):'No token entered yet.');}
+        else if(r.status===401)add('GitHub rejected the token.');
+        else if(r.status===404)add('Repository not found, or the token cannot see it. Check the name.');
+        else add('GitHub replied: '+(j.message||r.status));});});
+    }).catch(function(){status(netMsg(),'err');});});
+  $('#file').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){loaded(r.result,'',f.name);status('Loaded '+f.name+' from your computer. Use Download file to save the result.','ok');};r.readAsText(f);});
+  $('#dl').addEventListener('click',function(){var b=new Blob([write(html,cur)],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=($('#path').value.trim().split('/').pop())||'index.html';document.body.appendChild(a);a.click();a.remove();});
+  $('#pub').addEventListener('click',function(){
+    if(!$('#token').value.trim()){status('Add your GitHub token in step 1 to publish.','err');window.scrollTo({top:0,behavior:'smooth'});return;}
+    
+    var out=write(html,cur),btn=$('#pub');btn.disabled=true;status('Publishing…');
+    (sha?Promise.resolve():api($('#path').value.trim(),'GET').then(function(g){sha=g.sha;})).then(function(){return api($('#path').value.trim(),'PUT',{message:$('#msg').value||'Update SEO fields from admin',content:b64enc(out),sha:sha});})
+    .then(function(j){sha=j.content.sha;html=out;base=read(out);cur=Object.assign({},base);render();
+      if(!$('#sitemap').checked)return;
+      return api('sitemap.xml','GET').then(function(s){var x=b64dec(s.content),d=new Date().toISOString().slice(0,10);
+        return api('sitemap.xml','PUT',{message:'Update sitemap date',content:b64enc(x.replace(/<lastmod>[^<]*<\/lastmod>/,'<lastmod>'+d+'</lastmod>')),sha:s.sha});}).catch(function(){});})
+    .then(function(){status('Published. GitHub Pages usually shows the change within a minute or two. Hard refresh your site to see it.','ok');render();})
+    .catch(function(e){status(explain(e),'err');render();});});
+
+  (function(){var w=$('#warn'),m='';if(window.self!==window.top)m='This page is running inside a preview frame, which often blocks connections to GitHub. If loading fails, open it in a normal browser tab.';else if(location.protocol==='file:')m='You opened this as a local file. That works in most browsers. If you see "Failed to fetch", upload admin.html to your GitHub repo and open it from your GitHub Pages address.';if(m){w.textContent=m;w.hidden=false;}})();
+  try{var sv=JSON.parse(localStorage.getItem('seoAdmin')||'{}');['repo','branch','path'].forEach(function(k){if(sv[k])$('#'+k).value=sv[k];});if(sv.token){$('#token').value=sv.token;$('#remember').checked=true;}}catch(e){}
+  ['repo','branch','path','token','remember'].forEach(function(k){$('#'+k).addEventListener('input',function(){try{localStorage.setItem('seoAdmin',JSON.stringify({repo:$('#repo').value,branch:$('#branch').value,path:$('#path').value,token:$('#remember').checked?$('#token').value:''}));}catch(e){}});});
+  $('#remember').addEventListener('change',function(){$('#remember').dispatchEvent(new Event('input'));});
+})();
+</script>
+</body>
+</html>
